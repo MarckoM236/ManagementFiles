@@ -8,7 +8,13 @@ unset($_SESSION['error_message'], $_SESSION['success_message']);
 <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
   <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="toast-header">
-      <img src="..." class="rounded me-2" alt="...">
+      <?php if ($error_message): ?>
+        <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+      <?php endif; ?>
+      <?php if ($success_message): ?>
+        <i class="fa fa-check-circle" aria-hidden="true"></i>
+      <?php endif; ?>
+
       <strong class="me-auto">Notification</strong>
       <small class="toast-time"><?= date("H:i:s") ?></small>
       <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>

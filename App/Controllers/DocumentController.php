@@ -358,4 +358,34 @@ class DocumentController extends Controller{
             $this->redirectTo('/documents','file not found.','error_message');
         }
     }
+
+    public function viewDocument($params, $data)
+    {
+        $id_document = isset($params[0]) ? $params[0] : null;
+        $where = ['id_document' => [$id_document, 'int']];
+        $document = $this->model->getQueryStatement(['url'], $where);
+
+        $path = BASE_PATH.'Public'.DIRECTORY_SEPARATOR.'Storage'.DIRECTORY_SEPARATOR;
+        $fileName = $document['data']['url'] ?? null;
+
+        if ($document['state'] == true && $fileName && file_exists($path.$fileName)) {
+
+            $filePath = $path.$fileName;
+            $mimeType = mime_content_type($filePath);
+
+            // Visualizar documento en el navegador
+            header('Content-Type: '.$mimeType);
+            header('Content-Disposition: inline; filename="'.basename($fileName).'"');
+            header('Expires: 0');
+            header('Cache-Control: must-revalidate');
+            header('Pragma: public');
+            header('Content-Length: '.filesize($filePath));
+
+            readfile($filePath);
+            exit;
+
+        } else {
+            $this->redirectTo('/documents', 'file not found.', 'error_message');
+        }
+    }
 }

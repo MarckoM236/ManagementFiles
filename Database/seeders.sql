@@ -19,7 +19,8 @@ VALUES(1, 'user.query'),
 (12,'document.create'),
 (13,'document.update'),
 (14,'document.delete'),
-(15,'document.download');
+(15,'document.download'),
+(16,'document.view');
 
 /*create user admin*/
 INSERT INTO management.users

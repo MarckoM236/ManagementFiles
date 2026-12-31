@@ -220,6 +220,46 @@ a.disabled {
     }
 }
 
+/* Navbar */
+.navbar {
+    padding: 8px 20px;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Contenedor del logo */
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+/* Logo */
+.navbar .navbar-logo {
+    height: 48px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+}
+
+.navbar .navbar-logo:hover {
+    opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .navbar {
+        padding: 8px 12px;
+    }
+
+    .navbar .navbar-logo {
+        height: 40px;
+    }
+}
+
 /*Media querys*/
 @media (max-width: 920px) {
   .content-login, .content-register, .content-load-documents, .content-category{

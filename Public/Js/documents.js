@@ -187,6 +187,13 @@ $(document).ready(function(){
         
     });
 
+    //view
+    $(document).on('click', '#view-file', function(e) {
+        e.preventDefault();
+
+        window.open('/view/' + id_file, '_blank', 'noopener');
+    });
+
     //redirect to allow page
     function allowPage(){
         $.ajax({
